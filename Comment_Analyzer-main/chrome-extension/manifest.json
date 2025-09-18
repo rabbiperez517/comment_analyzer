@@ -1,0 +1,29 @@
+{
+  "manifest_version": 3,
+  "name": "Comment Toxicity Analyzer",
+  "version": "1.0.0",
+  "description": "Real-time toxicity analysis for Instagram comments",
+  "permissions": [
+    "activeTab",
+    "storage",
+    "scripting"
+  ],
+  "host_permissions": [
+    "https://*.instagram.com/*",
+    "https://server-v4bh.onrender.com/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://*.instagram.com/*"],
+      "js": ["content.js"],
+      "css": ["content.css"]
+    }
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Comment Analyzer"
+  }
+} 
